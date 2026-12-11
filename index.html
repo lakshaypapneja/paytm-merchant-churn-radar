@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Paytm Merchant Churn Radar</title>
-  <meta name="description" content="Independent public-review benchmark of Paytm for Business vs. PhonePe Business and BharatPe for Business across a common Google Play window." />
+  <title>Soundbox Billing Complaints: 54 Recent Paytm Merchant Reviews</title>
+  <meta name="description" content="Public Google Play review audit of Paytm for Business across a 38-day common window, benchmarked against PhonePe Business and BharatPe for Business." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -21,11 +21,11 @@
           <div class="brand-col">
             <div class="eyebrow">
               <span class="dot" aria-hidden="true"></span>
-              <span>Public Google Play Benchmark · Verified Store Packages · Zero Synthetic Data</span>
+              <span>Public Google Play Audit · Verified Store Packages · Common 38-Day Window</span>
             </div>
-            <h1>Paytm Merchant Churn Radar</h1>
+            <h1>Soundbox Billing Complaints: 54 Recent Paytm Merchant Reviews</h1>
             <p class="lead">
-              A side-by-side audit of merchant-reported friction, verbatim disputed rupee amounts, bidirectional competitor switching, and 12-month rating trajectories across <strong>Paytm for Business</strong>, <strong>PhonePe Business</strong>, and <strong>BharatPe for Business</strong>.
+              Across 1,451 public <strong>Paytm for Business</strong> reviews in the common window, Soundbox billing and device deactivation is the largest merchant-reported issue (54 reviews, 3.7% of the sample). <strong>PhonePe Business</strong> and <strong>BharatPe for Business</strong> are included as rate benchmarks on the same dates—Paytm’s overall 1–2★ share (19.0%) sits far below PhonePe Business (60.2%) and above BharatPe for Business (12.1%).
             </p>
           </div>
           <div class="window-box" id="common-window-box">
@@ -35,17 +35,15 @@
           </div>
         </div>
 
-        <!-- EXACT PER-APP SAMPLE BAR (REQUIRED AT TOP OF PAGE) -->
-        <div class="sample-strip" id="sample-strip" aria-label="Exact review counts and date ranges per app">
-          <!-- Populated dynamically from dashboard_data.json -->
-        </div>
+        <!-- EXACT PER-APP SAMPLE BAR -->
+        <div class="sample-strip" id="sample-strip" aria-label="Exact review counts and date ranges per app"></div>
 
         <!-- NON-OPTIONAL SAMPLING & GUARDRAIL DISCLOSURE -->
         <div class="guardrail-banner" role="note">
           <strong>Method &amp; Sampling Guardrails:</strong>
-          Google Play Store reviews are self-selected, skewed toward unhappy users (and sensitive to in-app rating prompts), and are <strong>not</strong> a representative merchant survey.
-          Every operational theme, rupee figure, and switching quote below is <strong>merchant-reported</strong>; nothing on this page states any company’s conduct as fact.
-          All cross-app counts use the exact same date window (<span id="guardrail-window">—</span>), every displayed theme clears the <strong>15-review floor</strong>, and rupee figures are reported verbatim with zero estimation or annualisation.
+          Google Play Store reviews are self-selected, skewed toward unhappy users, and are <strong>not</strong> a representative merchant survey.
+          Every statement about merchant experience below is a <strong>merchant-reported quote</strong> from a public review; nothing on this page states any company’s conduct as fact.
+          All three apps were pulled using <strong>our scraper’s 2,000-review cap</strong> and aligned to the exact same date window (<span id="guardrail-window">—</span>); every number on this page traces to that 3,765-review window, with zero estimation or annualisation.
         </div>
       </div>
 
@@ -54,9 +52,8 @@
         <div class="container nav-inner">
           <a class="nav-pill active" href="#themes">1. Merchant-Reported Themes</a>
           <a class="nav-pill" href="#money">2. Disputed Money (₹)</a>
-          <a class="nav-pill" href="#switching">3. Switching Tracker</a>
-          <a class="nav-pill" href="#trends">4. Ratings Over Time (12M)</a>
-          <a class="nav-pill" href="#evidence">5. Verbatim Evidence <span class="nav-count" id="nav-evidence-count">0</span></a>
+          <a class="nav-pill" href="#switching">3. Competitor Mentions</a>
+          <a class="nav-pill" href="#evidence">4. Verbatim Evidence <span class="nav-count" id="nav-evidence-count">0</span></a>
         </div>
       </nav>
     </header>
@@ -73,10 +70,10 @@
             <span class="section-tag">Section 1 · Merchant-Reported · Mutually Exclusive Primary Theme</span>
             <h2>Merchant-Reported Themes Across the Common Window</h2>
             <p class="section-desc">
-              Every review in the common window is assigned to exactly one primary theme. Only themes with at least <strong>15 reviews</strong> across the sample appear. Click any row to inspect the verbatim reviews in Evidence.
+              Every review in the 3,765-review common window is assigned to exactly one primary theme. The <strong>15-review floor applies to combined theme totals only</strong> (individual per-app cells can be below 15). Click any row to inspect the verbatim reviews in Evidence.
             </p>
           </div>
-          <div class="floor-badge" id="floor-badge">15-Review Floor Enforced</div>
+          <div class="floor-badge" id="floor-badge">15-Review Floor on Combined Totals Only</div>
         </div>
 
         <div class="grid-2-wide">
@@ -84,7 +81,7 @@
             <div class="card-head">
               <div>
                 <h3>Merchant-Reported Complaint Share by App (%)</h3>
-                <p class="card-sub">Share of each app’s common-window sample (excluding Positive &amp; unspecific brief reviews for visual clarity; full 100% breakdown in table).</p>
+                <p class="card-sub">Share of each app’s <strong>full common-window sample</strong> (Paytm n = 1,451; PhonePe n = 314; BharatPe n = 2,000). Positive and brief unspecific rows are omitted from the bars for visual clarity, while all plotted percentages use the full app sample as denominator (matching the table).</p>
               </div>
             </div>
             <div class="chart-box chart-tall">
@@ -96,7 +93,7 @@
             <div class="card-head">
               <div>
                 <h3>Complete Theme Breakdown (Counts &amp; % Share)</h3>
-                <p class="card-sub">Every review classified into one theme; columns sum to 100% per app.</p>
+                <p class="card-sub">Every review classified into one theme; columns sum to 100% of each app’s full common-window sample.</p>
               </div>
             </div>
             <div class="table-wrap">
@@ -122,10 +119,10 @@
       <section id="money" class="dash-section">
         <div class="section-head">
           <div>
-            <span class="section-tag">Section 2 · Merchant-Reported · Verbatim ₹ Amounts Only</span>
-            <h2>Merchant-Reported Money Held, Disputed, or Debited</h2>
+            <span class="section-tag">Section 2 · Merchant-Reported · Verbatim INR Amounts Only</span>
+            <h2>Merchant-Reported Money Held, Disputed, or Debited (₹)</h2>
             <p class="section-desc">
-              Where a merchant explicitly named a rupee amount held, disputed, or debited in a 1–3★ review, it is captured verbatim below. Promotional promises, monthly turnover figures, and loan offer caps are excluded. <strong>No estimation or annualisation is performed.</strong>
+              Explicit Indian Rupee (₹) amounts named as held, disputed, or debited in 1–3★ reviews, extracted by rule-based matching and audited against the verbatim text. Non-INR currencies (e.g., Bangladeshi taka), promotional promises, monthly turnover figures, and loan offer caps are excluded. <strong>No estimation or annualisation is performed.</strong>
             </p>
           </div>
         </div>
@@ -136,7 +133,7 @@
           <div class="card">
             <div class="card-head">
               <div>
-                <h3>Distribution of Merchant-Reported Amounts (₹)</h3>
+                <h3>Distribution of Merchant-Reported INR Amounts</h3>
                 <p class="card-sub">Count of verbatim rupee mentions by size bucket across the three apps.</p>
               </div>
             </div>
@@ -148,7 +145,7 @@
           <div class="card">
             <div class="card-head">
               <div>
-                <h3>Per-App Summary (Observed Mentions Only)</h3>
+                <h3>Per-App Summary (Observed INR Mentions Only)</h3>
                 <p class="card-sub">Exact counts, min, median, and max from verbatim reviews—never projected or annualised.</p>
               </div>
             </div>
@@ -168,7 +165,7 @@
               </table>
             </div>
             <p class="table-footnote">
-              Every amount listed below maps 1-to-1 to a verbatim Play Store review in this common window. Click any app filter below to narrow the verbatim ledger.
+              Every INR amount listed below maps 1-to-1 to a verbatim Play Store review in this 3,765-review window. Reviews written solely in words without digits or in non-INR currencies are excluded.
             </p>
           </div>
         </div>
@@ -177,7 +174,7 @@
           <div class="card-head">
             <div>
               <h3>Verbatim Merchant-Reported Amount Ledger</h3>
-              <p class="card-sub">Every quoted rupee amount with its exact source review, date, star rating, and reported type (held / debited / disputed).</p>
+              <p class="card-sub">Every extracted INR amount with its exact source review, date, star rating, and reported type (held / debited / disputed).</p>
             </div>
             <div class="pill-filters" id="money-app-filters">
               <button class="pill-btn active" data-app="all">All Apps</button>
@@ -203,14 +200,14 @@
         </div>
       </section>
 
-      <!-- SECTION 3: SWITCHING TRACKER -->
+      <!-- SECTION 3: COMPETITOR MENTIONS / SWITCHING -->
       <section id="switching" class="dash-section">
         <div class="section-head">
           <div>
-            <span class="section-tag">Section 3 · Merchant-Reported · Bidirectional Competitor Flows</span>
-            <h2>Switching Tracker: Outbound &amp; Inbound Competitor Mentions</h2>
+            <span class="section-tag">Section 3 · Merchant-Reported · Small Sample (n = 13)</span>
+            <h2>Named Competitor Mentions (Both Directions)</h2>
             <p class="section-desc">
-              Merchants in 1–2★ reviews explicitly stating they are moving to, returning to, or recommending a named competitor—shown in both directions in one table, alongside every verbatim quote with its date and star rating.
+              Merchants in 1–2★ reviews explicitly stating they are moving to, returning to, or recommending a named competitor. Because the three app pools differ in size (1,451, 314, and 2,000), rates are shown per 1,000 reviews. <strong>13 mentions across 3,765 reviews is too small to call a flow or infer switching direction.</strong>
             </p>
           </div>
         </div>
@@ -219,8 +216,8 @@
           <div class="card">
             <div class="card-head">
               <div>
-                <h3>Bidirectional Switching Flow Table</h3>
-                <p class="card-sub">Both outbound (leaving Paytm) and inbound (leaving PhonePe/BharatPe for Paytm or others) in one table. A single review naming two alternatives counts once per named target.</p>
+                <h3>Bidirectional Mention Table (Counts &amp; Per 1,000 Reviews)</h3>
+                <p class="card-sub">Both directions in one table. A review naming two alternatives counts once per named target. Sample size (n = 13 reviews) is too small to call a flow.</p>
               </div>
             </div>
             <div class="table-wrap">
@@ -231,23 +228,27 @@
                     <th>Named Competitor (To)</th>
                     <th>Direction vs. Paytm</th>
                     <th class="num">Mentions</th>
+                    <th class="num">Per 1,000 Reviews</th>
                   </tr>
                 </thead>
                 <tbody id="switching-matrix-tbody"></tbody>
               </table>
             </div>
+            <p class="table-footnote">
+              Denominator for “Per 1,000 Reviews” is the reviewed app’s common-window pool: Paytm (1,451), PhonePe (314), BharatPe (2,000). 13 mentions is too small to call a flow.
+            </p>
           </div>
 
           <div class="card">
             <div class="card-head">
               <div>
-                <h3>Verbatim Switching Quotes</h3>
-                <p class="card-sub">Every merchant-reported switching quote with exact date and star rating.</p>
+                <h3>Verbatim Competitor-Mention Quotes</h3>
+                <p class="card-sub">Every merchant-reported quote with exact date and star rating.</p>
               </div>
               <div class="pill-filters" id="switch-dir-filters">
                 <button class="pill-btn active" data-dir="all">All</button>
-                <button class="pill-btn" data-dir="from-paytm">Leaving Paytm</button>
-                <button class="pill-btn" data-dir="to-paytm">Moving to Paytm</button>
+                <button class="pill-btn" data-dir="from-paytm">On Paytm</button>
+                <button class="pill-btn" data-dir="to-paytm">Naming Paytm</button>
                 <button class="pill-btn" data-dir="other">Peer-to-Peer</button>
               </div>
             </div>
@@ -256,53 +257,14 @@
         </div>
       </section>
 
-      <!-- SECTION 4: RATINGS OVER TIME (LAST 12 MONTHS) -->
-      <section id="trends" class="dash-section">
-        <div class="section-head">
-          <div>
-            <span class="section-tag">Section 4 · Observed Play Store Series · Last 12 Months</span>
-            <h2>Ratings &amp; Review Volume Over Time (Jan – Dec 2026)</h2>
-            <p class="section-desc">
-              Monthly average star rating and total review volume per app across the last 12 months (<span id="trend-total-reviews">—</span> public reviews pulled across all three apps; Dec 2026 is month-to-date through Dec 10). Volume spikes often reflect in-app rating prompts.
-            </p>
-          </div>
-        </div>
-
-        <div class="grid-2-equal">
-          <div class="card">
-            <div class="card-head">
-              <div>
-                <h3>Monthly Average Star Rating (1.0 – 5.0★)</h3>
-                <p class="card-sub">Tracks Paytm’s mid-2026 dip &amp; Q4 recovery against PhonePe’s sustained slide and BharatPe’s high-volume plateau.</p>
-              </div>
-            </div>
-            <div class="chart-box chart-med">
-              <canvas id="chart-monthly-rating"></canvas>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-head">
-              <div>
-                <h3>Monthly Review Volume</h3>
-                <p class="card-sub">Observed monthly public English/Hindi reviews posted on Google Play India.</p>
-              </div>
-            </div>
-            <div class="chart-box chart-med">
-              <canvas id="chart-monthly-volume"></canvas>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 5: VERBATIM EVIDENCE EXPLORER -->
+      <!-- SECTION 4: VERBATIM EVIDENCE EXPLORER -->
       <section id="evidence" class="dash-section">
         <div class="section-head">
           <div>
-            <span class="section-tag">Section 5 · Full Common-Window Corpus</span>
+            <span class="section-tag">Section 4 · Full Common-Window Corpus (Default: 1–2★)</span>
             <h2>Verbatim Evidence Explorer</h2>
             <p class="section-desc" id="evidence-subtitle">
-              Inspect every review behind the counts above. Every record is verbatim from Google Play with its date and star rating.
+              Inspect every review behind the counts above. Defaults to 1–2★ reviews; switch the rating filter to view all 3,765 common-window reviews. Every record is verbatim from Google Play with its date and star rating.
             </p>
           </div>
           <button class="btn-reset hidden" id="btn-reset-evidence">Reset filters</button>
@@ -333,7 +295,7 @@
               <label for="ev-rating">Rating</label>
               <select id="ev-rating">
                 <option value="all">All ratings</option>
-                <option value="low">1–2★ (Negative)</option>
+                <option value="low" selected>1–2★ (Negative)</option>
                 <option value="1">1★ only</option>
                 <option value="2">2★ only</option>
                 <option value="3">3★ only</option>
@@ -346,7 +308,7 @@
               <select id="ev-flag">
                 <option value="all">All reviews</option>
                 <option value="money">Named ₹ amount</option>
-                <option value="switching">Named competitor switch</option>
+                <option value="switching">Named competitor mention</option>
               </select>
             </div>
           </div>
@@ -364,7 +326,7 @@
       </section>
     </main>
 
-    <!-- FOOTER (REQUIRED: NAME, EMAIL, LAKSHAYPAPNEJA.ME, INDEPENDENT LINE) -->
+    <!-- FOOTER -->
     <footer class="site-footer">
       <div class="container footer-inner">
         <div class="footer-identity">

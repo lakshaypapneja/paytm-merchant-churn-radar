@@ -1,4 +1,4 @@
-/* Paytm Merchant Churn Radar — Client-side Renderer */
+/* Soundbox Billing Complaints: 54 Recent Paytm Merchant Reviews — Client-side Renderer */
 
 const APP_ORDER = ["paytm", "phonepe", "bharatpe"];
 const APP_COLORS = {
@@ -7,17 +7,19 @@ const APP_COLORS = {
   bharatpe: "#0e8a6d",
 };
 
+const DEFAULT_EV_FILTERS = {
+  query: "",
+  app: "all",
+  theme: "all",
+  rating: "low", // Default Evidence Explorer to 1–2★ reviews
+  flag: "all",
+};
+
 const state = {
   data: null,
   moneyAppFilter: "all",
   switchDirFilter: "all",
-  evFilters: {
-    query: "",
-    app: "all",
-    theme: "all",
-    rating: "all",
-    flag: "all",
-  },
+  evFilters: { ...DEFAULT_EV_FILTERS },
   evLimit: 40,
 };
 
@@ -47,12 +49,6 @@ function fmtDate(iso) {
   const [y, m, d] = iso.split("-");
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   return `${months[Number(m) - 1] || m} ${Number(d)}, ${y}`;
-}
-
-function fmtMonth(ym) {
-  const [y, m] = ym.split("-");
-  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  return `${months[Number(m) - 1] || m} '${y.slice(2)}`;
 }
 
 function appBadge(appKey, appName) {
@@ -89,7 +85,7 @@ function renderHeader(data) {
   strip.innerHTML = APP_ORDER.map((k) => {
     const a = data.apps[k];
     const capNote = a.reachedCap2000
-      ? `Retrieved ${fmtNum(a.retrievedCount)} (2,000 cap reached)`
+      ? `Retrieved ${fmtNum(a.retrievedCount)} (our scraper's 2,000-review cap)`
       : `Retrieved ${fmtNum(a.retrievedCount)} (below 2,000 cap)`;
     return `
       <div class="sample-card app-${esc(k)}">
@@ -113,13 +109,8 @@ function renderHeader(data) {
 
 function renderThemes(data) {
   const floorBadge = document.getElementById("floor-badge");
-  const suppressedCount = (data.suppressedThemes || []).length;
-  floorBadge.textContent =
-    suppressedCount === 0
-      ? `All ${data.themes.length} themes clear ≥${data.minThemeFloor} floor`
-      : `${data.themes.length} shown · ${suppressedCount} suppressed (<${data.minThemeFloor})`;
+  floorBadge.textContent = `≥${data.minThemeFloor} floor on combined totals only (per-app cells can be <${data.minThemeFloor})`;
 
-  // Table (all themes clearing floor, including Positive & General)
   const tbody = document.getElementById("themes-tbody");
   tbody.innerHTML = data.themes
     .map((t) => {
@@ -140,15 +131,15 @@ function renderThemes(data) {
 
   tbody.querySelectorAll("tr.clickable-row").forEach((tr) => {
     tr.addEventListener("click", () => {
-      jumpToEvidence({ theme: tr.dataset.theme, app: "all", flag: "all" });
+      const ratingTarget = tr.dataset.theme === "positive" ? "all" : "all";
+      jumpToEvidence({ theme: tr.dataset.theme, app: "all", rating: ratingTarget, flag: "all" });
     });
   });
 
   const footnote = document.getElementById("themes-footnote");
   footnote.textContent =
-    `Every theme shown clears the ≥${data.minThemeFloor}-review floor across the common-window corpus (n = ${fmtNum(data.commonWindow.totalReviews)}). Single-label primary theme per review; percentages reflect share of each app's common-window sample.`;
+    `The ≥${data.minThemeFloor}-review floor is applied to combined theme totals across the 3,765-review window; individual per-app cells can be below ${data.minThemeFloor} (e.g., BharatPe Switching intent = 3). Single-label primary theme per review; percentages use each app's full common-window sample as denominator.`;
 
-  // Grouped horizontal bar chart for the 7 operational complaint themes
   const opThemes = data.themes.filter((t) => t.id !== "positive" && t.id !== "general_unspecific");
   const ctx = document.getElementById("chart-themes");
   new Chart(ctx, {
@@ -174,14 +165,14 @@ function renderThemes(data) {
               const t = opThemes[c.dataIndex];
               const appKey = APP_ORDER[c.datasetIndex];
               const row = t.byApp[appKey];
-              return `${c.dataset.label}: ${row.sharePct.toFixed(1)}% (${row.count} reviews)`;
+              return `${c.dataset.label}: ${row.sharePct.toFixed(1)}% of full sample (${row.count} of ${fmtNum(data.apps[appKey].windowCount)})`;
             },
           },
         },
       },
       scales: {
         x: {
-          title: { display: true, text: "% of App Common-Window Sample (Merchant-Reported)" },
+          title: { display: true, text: "% of Each App's Full Common-Window Sample" },
           ticks: { callback: (v) => v + "%" },
           grid: { color: "#e2e8f0" },
         },
@@ -191,7 +182,7 @@ function renderThemes(data) {
         if (!elements.length) return;
         const idx = elements[0].index;
         const appKey = APP_ORDER[elements[0].datasetIndex];
-        jumpToEvidence({ theme: opThemes[idx].id, app: appKey, flag: "all" });
+        jumpToEvidence({ theme: opThemes[idx].id, app: appKey, rating: "all", flag: "all" });
       },
     },
   });
@@ -199,30 +190,31 @@ function renderThemes(data) {
 
 function renderMoney(data) {
   const m = data.money;
+  const totalWin = data.commonWindow.totalReviews;
+  // Lead with the Median, include denominator on Merchants Naming ₹, and label Max with n=1
   document.getElementById("money-kpis").innerHTML = `
     <div class="kpi-card">
+      <div class="kpi-label">Observed Median (INR)</div>
+      <div class="kpi-value">${fmtINR(m.medianAmount)}</div>
+      <div class="kpi-sub">Paytm median: ${fmtINR(m.byApp.paytm.medianAmount)} · PhonePe: ${fmtINR(m.byApp.phonepe.medianAmount)} · BharatPe: ${fmtINR(m.byApp.bharatpe.medianAmount)}</div>
+    </div>
+    <div class="kpi-card">
       <div class="kpi-label">Merchants Naming ₹</div>
-      <div class="kpi-value">${fmtNum(m.totalMerchants)}</div>
-      <div class="kpi-sub">Across 3 apps in common window</div>
+      <div class="kpi-value">${fmtNum(m.totalMerchants)} of ${fmtNum(totalWin)}</div>
+      <div class="kpi-sub">${m.merchantSharePct.toFixed(1)}% of common-window reviews</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Verbatim ₹ Mentions</div>
       <div class="kpi-value">${fmtNum(m.totalAmounts)}</div>
-      <div class="kpi-sub">Held, disputed, or debited</div>
+      <div class="kpi-sub">Held, debited, or disputed · INR only</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">Observed Range</div>
-      <div class="kpi-value">${fmtINR(m.minAmount)} – ${fmtINR(m.maxAmount)}</div>
-      <div class="kpi-sub">Exact min to max · No annualisation</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Observed Median</div>
-      <div class="kpi-value">${fmtINR(m.medianAmount)}</div>
-      <div class="kpi-sub">Paytm median: ${fmtINR(m.byApp.paytm.medianAmount)}</div>
+      <div class="kpi-label">Maximum Reported (n = ${fmtNum(m.maxAmountCount)})</div>
+      <div class="kpi-value">${fmtINR(m.maxAmount)}</div>
+      <div class="kpi-sub">Single outlier (n = ${fmtNum(m.maxAmountCount)}) · Range ${fmtINR(m.minAmount)} – ${fmtINR(m.maxAmount)}</div>
     </div>
   `;
 
-  // Per-app summary table
   document.getElementById("money-summary-tbody").innerHTML = APP_ORDER.map((k) => {
     const a = data.apps[k];
     const ma = m.byApp[k];
@@ -238,7 +230,6 @@ function renderMoney(data) {
     `;
   }).join("");
 
-  // Distribution bar chart
   const ctx = document.getElementById("chart-money");
   new Chart(ctx, {
     type: "bar",
@@ -263,14 +254,13 @@ function renderMoney(data) {
           stacked: true,
           beginAtZero: true,
           ticks: { stepSize: 2 },
-          title: { display: true, text: "Verbatim Mentions" },
+          title: { display: true, text: "Verbatim INR Mentions" },
           grid: { color: "#e2e8f0" },
         },
       },
     },
   });
 
-  // Ledger filter buttons
   document.querySelectorAll("#money-app-filters .pill-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("#money-app-filters .pill-btn").forEach((b) => b.classList.remove("active"));
@@ -289,7 +279,7 @@ function renderMoneyLedger() {
   );
   const tbody = document.getElementById("money-ledger-tbody");
   if (!recs.length) {
-    tbody.innerHTML = `<tr><td colspan="5">No merchant-reported rupee amounts in this slice.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="5">No merchant-reported INR amounts in this slice.</td></tr>`;
     return;
   }
   tbody.innerHTML = recs
@@ -320,16 +310,17 @@ function renderSwitching(data) {
     .map((row) => {
       let dirHtml = `<span class="dir-badge dir-peer">Peer → Peer</span>`;
       if (row.fromApp === "Paytm") {
-        dirHtml = `<span class="dir-badge dir-outbound">Outbound from Paytm</span>`;
+        dirHtml = `<span class="dir-badge dir-outbound">On Paytm</span>`;
       } else if (row.toApp === "Paytm") {
-        dirHtml = `<span class="dir-badge dir-inbound">Inbound to Paytm</span>`;
+        dirHtml = `<span class="dir-badge dir-inbound">Naming Paytm</span>`;
       }
       return `
         <tr>
-          <td><strong>${esc(row.fromApp)}</strong></td>
+          <td><strong>${esc(row.fromApp)}</strong> <span class="share-sub">n = ${fmtNum(row.sourcePool)}</span></td>
           <td>→ <strong>${esc(row.toApp)}</strong></td>
           <td>${dirHtml}</td>
           <td class="num"><strong>${fmtNum(row.count)}</strong></td>
+          <td class="num">${row.per1000.toFixed(1)}</td>
         </tr>
       `;
     })
@@ -357,7 +348,7 @@ function renderSwitchingQuotes() {
 
   const wrap = document.getElementById("switching-quotes");
   if (!recs.length) {
-    wrap.innerHTML = `<p class="card-sub">No verbatim switching quotes match this filter.</p>`;
+    wrap.innerHTML = `<p class="card-sub">No verbatim competitor-mention quotes match this filter.</p>`;
     return;
   }
 
@@ -379,92 +370,14 @@ function renderSwitchingQuotes() {
     .join("");
 }
 
-function renderTrends(data) {
-  const m = data.monthly;
-  const total12m = APP_ORDER.reduce((acc, k) => acc + (m.byApp[k].totalIn12m || 0), 0);
-  document.getElementById("trend-total-reviews").textContent = fmtNum(total12m);
-
-  const labels = m.months.map((ym) =>
-    ym === m.partialCurrentMonth ? `${fmtMonth(ym)}*` : fmtMonth(ym)
-  );
-
-  // Average rating line chart
-  new Chart(document.getElementById("chart-monthly-rating"), {
-    type: "line",
-    data: {
-      labels,
-      datasets: APP_ORDER.map((k) => ({
-        label: data.apps[k].name,
-        data: m.byApp[k].points.map((pt) => pt.avgRating),
-        borderColor: APP_COLORS[k],
-        backgroundColor: APP_COLORS[k],
-        borderWidth: 2.5,
-        pointRadius: 3.5,
-        tension: 0.25,
-      })),
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { position: "bottom" },
-        tooltip: {
-          callbacks: {
-            label: (c) => {
-              const appKey = APP_ORDER[c.datasetIndex];
-              const pt = m.byApp[appKey].points[c.dataIndex];
-              return `${c.dataset.label}: ${pt.avgRating.toFixed(2)}★ (n=${fmtNum(pt.count)}, 1–2★=${pt.lowSharePct}%)`;
-            },
-          },
-        },
-      },
-      scales: {
-        y: {
-          min: 1,
-          max: 5,
-          ticks: { stepSize: 0.5, callback: (v) => v.toFixed(1) + "★" },
-          grid: { color: "#e2e8f0" },
-        },
-        x: { grid: { display: false } },
-      },
-    },
-  });
-
-  // Monthly volume grouped bar chart
-  new Chart(document.getElementById("chart-monthly-volume"), {
-    type: "bar",
-    data: {
-      labels,
-      datasets: APP_ORDER.map((k) => ({
-        label: data.apps[k].name,
-        data: m.byApp[k].points.map((pt) => pt.count),
-        backgroundColor: APP_COLORS[k],
-        borderRadius: 3,
-      })),
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { position: "bottom" },
-      },
-      scales: {
-        y: {
-          beginAtZero: true,
-          title: { display: true, text: "Public Reviews / Month" },
-          grid: { color: "#e2e8f0" },
-        },
-        x: { grid: { display: false } },
-      },
-    },
-  });
-}
-
 function setupEvidence(data) {
   const themeSelect = document.getElementById("ev-theme");
   themeSelect.innerHTML =
     `<option value="all">All themes</option>` +
     data.themes.map((t) => `<option value="${esc(t.id)}">${esc(t.label)} (${fmtNum(t.totalCount)})</option>`).join("");
+
+  // Sync select to default 1-2★ filter
+  document.getElementById("ev-rating").value = state.evFilters.rating;
 
   const bind = (id, key) => {
     const el = document.getElementById(id);
@@ -488,13 +401,13 @@ function setupEvidence(data) {
   });
 
   document.getElementById("btn-reset-evidence").addEventListener("click", () => {
-    state.evFilters = { query: "", app: "all", theme: "all", rating: "all", flag: "all" };
+    state.evFilters = { ...DEFAULT_EV_FILTERS };
     state.evLimit = 40;
-    document.getElementById("ev-search").value = "";
-    document.getElementById("ev-app").value = "all";
-    document.getElementById("ev-theme").value = "all";
-    document.getElementById("ev-rating").value = "all";
-    document.getElementById("ev-flag").value = "all";
+    document.getElementById("ev-search").value = state.evFilters.query;
+    document.getElementById("ev-app").value = state.evFilters.app;
+    document.getElementById("ev-theme").value = state.evFilters.theme;
+    document.getElementById("ev-rating").value = state.evFilters.rating;
+    document.getElementById("ev-flag").value = state.evFilters.flag;
     renderEvidenceList();
   });
 
@@ -506,6 +419,7 @@ function jumpToEvidence(overrides) {
   state.evLimit = 40;
   document.getElementById("ev-app").value = state.evFilters.app;
   document.getElementById("ev-theme").value = state.evFilters.theme;
+  document.getElementById("ev-rating").value = state.evFilters.rating;
   document.getElementById("ev-flag").value = state.evFilters.flag;
   renderEvidenceList();
   document.getElementById("evidence").scrollIntoView({ behavior: "smooth" });
@@ -527,9 +441,13 @@ function renderEvidenceList() {
     return true;
   });
 
-  const isFiltered =
-    q !== "" || f.app !== "all" || f.theme !== "all" || f.rating !== "all" || f.flag !== "all";
-  document.getElementById("btn-reset-evidence").classList.toggle("hidden", !isFiltered);
+  const isNonDefault =
+    q !== DEFAULT_EV_FILTERS.query ||
+    f.app !== DEFAULT_EV_FILTERS.app ||
+    f.theme !== DEFAULT_EV_FILTERS.theme ||
+    f.rating !== DEFAULT_EV_FILTERS.rating ||
+    f.flag !== DEFAULT_EV_FILTERS.flag;
+  document.getElementById("btn-reset-evidence").classList.toggle("hidden", !isNonDefault);
 
   const visible = filtered.slice(0, state.evLimit);
   document.getElementById("ev-showing-count").textContent =
@@ -607,7 +525,6 @@ async function init() {
     renderThemes(data);
     renderMoney(data);
     renderSwitching(data);
-    renderTrends(data);
     setupEvidence(data);
     setupNavHighlight();
   } catch (err) {

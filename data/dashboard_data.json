@@ -122,7 +122,7 @@
     {
       "id": "settlement",
       "label": "Settlement holds & frozen accounts",
-      "totalCount": 52,
+      "totalCount": 54,
       "meetsFloor": true,
       "byApp": {
         "paytm": {
@@ -134,15 +134,15 @@
           "sharePct": 3.18
         },
         "bharatpe": {
-          "count": 27,
-          "sharePct": 1.35
+          "count": 29,
+          "sharePct": 1.45
         }
       }
     },
     {
       "id": "support",
       "label": "Field agent & support",
-      "totalCount": 88,
+      "totalCount": 87,
       "meetsFloor": true,
       "byApp": {
         "paytm": {
@@ -154,8 +154,8 @@
           "sharePct": 9.24
         },
         "bharatpe": {
-          "count": 28,
-          "sharePct": 1.4
+          "count": 27,
+          "sharePct": 1.35
         }
       }
     },
@@ -202,7 +202,7 @@
     {
       "id": "pricing",
       "label": "Pricing & charges",
-      "totalCount": 51,
+      "totalCount": 50,
       "meetsFloor": true,
       "byApp": {
         "paytm": {
@@ -214,8 +214,8 @@
           "sharePct": 6.05
         },
         "bharatpe": {
-          "count": 9,
-          "sharePct": 0.45
+          "count": 8,
+          "sharePct": 0.4
         }
       }
     },
@@ -282,11 +282,13 @@
   ],
   "suppressedThemes": [],
   "money": {
-    "totalMerchants": 39,
-    "totalAmounts": 43,
+    "totalMerchants": 45,
+    "merchantSharePct": 1.2,
+    "totalAmounts": 49,
     "minAmount": 3,
-    "medianAmount": 250,
+    "medianAmount": 350,
     "maxAmount": 60000,
+    "maxAmountCount": 1,
     "byApp": {
       "paytm": {
         "merchantCount": 20,
@@ -297,9 +299,9 @@
         "amounts": [
           38,
           46,
-          60,
           79,
           99,
+          125,
           125,
           125,
           135,
@@ -308,8 +310,8 @@
           135,
           139,
           149,
-          149,
           150,
+          250,
           413,
           440,
           500,
@@ -320,25 +322,27 @@
         ]
       },
       "phonepe": {
-        "merchantCount": 5,
-        "mentionCount": 6,
+        "merchantCount": 7,
+        "mentionCount": 8,
         "minAmount": 24,
         "medianAmount": 274.5,
         "maxAmount": 3455,
         "amounts": [
           24,
+          125,
           144,
           199,
           350,
           1000,
+          1500,
           3455
         ]
       },
       "bharatpe": {
-        "merchantCount": 14,
-        "mentionCount": 15,
+        "merchantCount": 18,
+        "mentionCount": 19,
         "minAmount": 3,
-        "medianAmount": 698,
+        "medianAmount": 700,
         "maxAmount": 48000,
         "amounts": [
           3,
@@ -349,12 +353,16 @@
           449,
           600,
           698,
+          699,
           700,
           800,
           1494.46,
+          1740,
           2840,
           3000,
+          12000,
           16275,
+          47000,
           48000
         ]
       }
@@ -362,24 +370,24 @@
     "buckets": [
       {
         "label": "Under ₹100",
-        "total": 8,
-        "paytm": 5,
+        "total": 7,
+        "paytm": 4,
         "phonepe": 1,
         "bharatpe": 2
       },
       {
         "label": "₹100 – ₹499",
-        "total": 19,
-        "paytm": 12,
-        "phonepe": 3,
+        "total": 21,
+        "paytm": 13,
+        "phonepe": 4,
         "bharatpe": 4
       },
       {
         "label": "₹500 – ₹1,999",
-        "total": 10,
+        "total": 13,
         "paytm": 4,
-        "phonepe": 1,
-        "bharatpe": 5
+        "phonepe": 2,
+        "bharatpe": 7
       },
       {
         "label": "₹2,000 – ₹9,999",
@@ -390,10 +398,10 @@
       },
       {
         "label": "₹10,000+",
-        "total": 3,
+        "total": 5,
         "paytm": 1,
         "phonepe": 0,
-        "bharatpe": 2
+        "bharatpe": 4
       }
     ],
     "records": [
@@ -630,6 +638,25 @@
         "hasReply": true
       },
       {
+        "id": "9656d867-a54e-442a-99bc-d19fc2ce4c66",
+        "app": "paytm",
+        "appName": "Paytm for Business",
+        "date": "2026-11-17",
+        "score": 1,
+        "user": "Mr Suresh Kumar",
+        "content": "Chor Deducting 250 per month without telling me also not even providing SMS alerts",
+        "theme": "pricing",
+        "amounts": [
+          {
+            "amount": 250,
+            "literal": "Deducting 250 per month",
+            "kind": "debited"
+          }
+        ],
+        "switchTargets": [],
+        "hasReply": true
+      },
+      {
         "id": "cd7a4caf-a62a-4c6d-a21b-4b0b7beaf527",
         "app": "paytm",
         "appName": "Paytm for Business",
@@ -642,25 +669,6 @@
           {
             "amount": 149,
             "literal": "₹149",
-            "kind": "disputed"
-          }
-        ],
-        "switchTargets": [],
-        "hasReply": true
-      },
-      {
-        "id": "2d012635-6f0c-4e5f-926e-2f37aefd9fd6",
-        "app": "paytm",
-        "appName": "Paytm for Business",
-        "date": "2026-11-11",
-        "score": 1,
-        "user": "Sm Online Sarvice",
-        "content": "No one will take card machines from Paytm. They can only deduct charges and cannot provide any other benefits. The application states that there is no charge for credit card payments up to 2000 taka, but below 2000 taka. I paid by credit card but they deducted 60 taka. And it mentions free up to 2000 taka and they have no support Please, please, no one should buy a card machine from them. No other company charges like this.",
-        "theme": "soundbox",
-        "amounts": [
-          {
-            "amount": 60,
-            "literal": "deducted 60",
             "kind": "debited"
           }
         ],
@@ -706,18 +714,18 @@
         "hasReply": true
       },
       {
-        "id": "830bb928-082a-4e63-b715-29b7e101b0fd",
+        "id": "acfba7e4-0129-4e75-b64f-43fa1c05cfad",
         "app": "paytm",
         "appName": "Paytm for Business",
-        "date": "2026-11-06",
+        "date": "2026-11-07",
         "score": 1,
-        "user": "Anuj Kumar",
-        "content": "yah ek scam h esme pahle 1rs monthly rent batakar account open karwa lete h fir baad me apne aap se 149rs per month soundbox ka katne lagte h",
+        "user": "ASHISH KU PRADHAN",
+        "content": "froud company 1 to 2 months are soundbox charges 125 but show all time 1 rupees per month.",
         "theme": "soundbox",
         "amounts": [
           {
-            "amount": 149,
-            "literal": "149rs",
+            "amount": 125,
+            "literal": "charges 125",
             "kind": "debited"
           }
         ],
@@ -737,7 +745,7 @@
           {
             "amount": 500,
             "literal": "₹500",
-            "kind": "disputed"
+            "kind": "debited"
           },
           {
             "amount": 135,
@@ -835,6 +843,25 @@
         "hasReply": false
       },
       {
+        "id": "cb9371b0-b925-430c-9359-dec857386790",
+        "app": "phonepe",
+        "appName": "PhonePe Business",
+        "date": "2026-11-30",
+        "score": 1,
+        "user": "reshma khan",
+        "content": "chhor h sab phone pay par Paisa kamate h ham logo se 1500 lekr dakar gaye inke yaha se assistant support sab mile. rhte h skeam bole kr paise khate h jhote h sab in logo ke yaha koi bi phone pe use na kre",
+        "theme": "general_unspecific",
+        "amounts": [
+          {
+            "amount": 1500,
+            "literal": "1500 lekr dakar",
+            "kind": "debited"
+          }
+        ],
+        "switchTargets": [],
+        "hasReply": false
+      },
+      {
         "id": "07cc8d15-9925-4407-a3dc-c95994597858",
         "app": "phonepe",
         "appName": "PhonePe Business",
@@ -847,6 +874,25 @@
           {
             "amount": 24,
             "literal": "₹24",
+            "kind": "debited"
+          }
+        ],
+        "switchTargets": [],
+        "hasReply": false
+      },
+      {
+        "id": "a3843893-82d7-4e7c-a780-50bc956f2779",
+        "app": "phonepe",
+        "appName": "PhonePe Business",
+        "date": "2026-11-19",
+        "score": 1,
+        "user": "Abdull Rahman",
+        "content": "very bad .This is an application made to steal people's money.daily fund cutting and monthly charges displayed in application 49 but cutting money 125...",
+        "theme": "pricing",
+        "amounts": [
+          {
+            "amount": 125,
+            "literal": "cutting money 125",
             "kind": "debited"
           }
         ],
@@ -989,6 +1035,25 @@
         "hasReply": true
       },
       {
+        "id": "ea67f5e9-2a8b-47de-bc46-79a22eee0fda",
+        "app": "bharatpe",
+        "appName": "BharatPe for Business",
+        "date": "2026-11-22",
+        "score": 1,
+        "user": "hemant saini",
+        "content": "very bad customer support mera 12000 ka sattlment fs gya h mujhe ek ticket issue hua h usme mujhko contact support ke liye ek no mila uspr call kr rhe h vo unavailable aa rha h chat ppr bat kre to gol gol ghuma rhe h koi bhi response nhi aa rha hu. pls don't use this app jb tk koi problem na ho tb tk to theek h but agr koi payment fs jaye to koi customer support nhi h very bad experience",
+        "theme": "settlement",
+        "amounts": [
+          {
+            "amount": 12000,
+            "literal": "mera 12000 ka sattlment",
+            "kind": "held"
+          }
+        ],
+        "switchTargets": [],
+        "hasReply": true
+      },
+      {
         "id": "aa846ec3-6ed5-4e37-bd5d-d42b9b95fc43",
         "app": "bharatpe",
         "appName": "BharatPe for Business",
@@ -1002,6 +1067,25 @@
             "amount": 3,
             "literal": "3Rs",
             "kind": "debited"
+          }
+        ],
+        "switchTargets": [],
+        "hasReply": true
+      },
+      {
+        "id": "6835de3c-36fa-4825-81ae-7553edcf6135",
+        "app": "bharatpe",
+        "appName": "BharatPe for Business",
+        "date": "2026-11-19",
+        "score": 1,
+        "user": "Sayyed Saddam",
+        "content": "bharat marchant account bohot hi bekar ye log kehte instant money account me ajayega but aap jab instant transfer Karo to ye log paise to kat te hi hai but paise bhi ruka lete h meri 1740 ki payment ruka ke rakhi h or abhi tak mere account me nahi ayi h costumer care pe call Karo to wo call bhi recieve nahi kar rahe h ap sabhi request koi bhi inka bharat marchant account na banaye warna apke paise wapas nahi ayege",
+        "theme": "settlement",
+        "amounts": [
+          {
+            "amount": 1740,
+            "literal": "meri 1740 ki payment",
+            "kind": "held"
           }
         ],
         "switchTargets": [],
@@ -1127,6 +1211,25 @@
         "hasReply": true
       },
       {
+        "id": "a4202edf-2879-4964-89f1-a676910db430",
+        "app": "bharatpe",
+        "appName": "BharatPe for Business",
+        "date": "2026-11-06",
+        "score": 1,
+        "user": "Sirisha",
+        "content": "worst experience....I baught life time speaker with 699....within 5 days got repair in speaker and also charging issue...I called so many times to representative .....very poor customer service....better to go for Payton or other service....",
+        "theme": "soundbox",
+        "amounts": [
+          {
+            "amount": 699,
+            "literal": "speaker with 699",
+            "kind": "debited"
+          }
+        ],
+        "switchTargets": [],
+        "hasReply": true
+      },
+      {
         "id": "6c160345-800d-4b6c-98f7-5afed4eaaa7c",
         "app": "bharatpe",
         "appName": "BharatPe for Business",
@@ -1163,6 +1266,25 @@
         ],
         "switchTargets": [],
         "hasReply": true
+      },
+      {
+        "id": "b5679f31-372c-4ad8-b271-2c879606ceef",
+        "app": "bharatpe",
+        "appName": "BharatPe for Business",
+        "date": "2026-11-03",
+        "score": 1,
+        "user": "Hayanthika Hayanthika",
+        "content": "very very worst customer service waste of this app my amount is hold on 5 days but not ans the customer service 47000 amount on holding",
+        "theme": "settlement",
+        "amounts": [
+          {
+            "amount": 47000,
+            "literal": "47000 amount on holding",
+            "kind": "held"
+          }
+        ],
+        "switchTargets": [],
+        "hasReply": true
       }
     ]
   },
@@ -1172,47 +1294,65 @@
       {
         "fromApp": "PhonePe",
         "toApp": "Google Pay",
-        "count": 4
+        "count": 4,
+        "sourcePool": 314,
+        "per1000": 12.7
       },
       {
         "fromApp": "PhonePe",
         "toApp": "Paytm",
-        "count": 4
+        "count": 4,
+        "sourcePool": 314,
+        "per1000": 12.7
       },
       {
         "fromApp": "Paytm",
         "toApp": "Google Pay",
-        "count": 2
+        "count": 2,
+        "sourcePool": 1451,
+        "per1000": 1.4
       },
       {
         "fromApp": "Paytm",
         "toApp": "PhonePe",
-        "count": 2
+        "count": 2,
+        "sourcePool": 1451,
+        "per1000": 1.4
       },
       {
         "fromApp": "PhonePe",
         "toApp": "BharatPe",
-        "count": 2
+        "count": 2,
+        "sourcePool": 314,
+        "per1000": 6.4
       },
       {
         "fromApp": "BharatPe",
         "toApp": "Google Pay",
-        "count": 1
+        "count": 1,
+        "sourcePool": 2000,
+        "per1000": 0.5
       },
       {
         "fromApp": "BharatPe",
         "toApp": "Paytm",
-        "count": 1
+        "count": 1,
+        "sourcePool": 2000,
+        "per1000": 0.5
       },
       {
         "fromApp": "Paytm",
         "toApp": "BharatPe",
-        "count": 1
+        "count": 1,
+        "sourcePool": 1451,
+        "per1000": 0.7
       },
       {
         "fromApp": "Paytm",
         "toApp": "Pine Labs",
-        "count": 1
+        "count": 1,
+        "sourcePool": 1451,
+        "per1000": 0.7
       }
     ],
     "records": [
@@ -1435,292 +1575,6 @@
         "hasReply": true
       }
     ]
-  },
-  "monthly": {
-    "months": [
-      "2026-01",
-      "2026-02",
-      "2026-03",
-      "2026-04",
-      "2026-05",
-      "2026-06",
-      "2026-07",
-      "2026-08",
-      "2026-09",
-      "2026-10",
-      "2026-11",
-      "2026-12"
-    ],
-    "partialCurrentMonth": "2026-12",
-    "byApp": {
-      "paytm": {
-        "totalIn12m": 8075,
-        "points": [
-          {
-            "month": "2026-01",
-            "count": 545,
-            "avgRating": 3.02,
-            "lowSharePct": 47.5,
-            "oneStarSharePct": 45.3
-          },
-          {
-            "month": "2026-02",
-            "count": 559,
-            "avgRating": 3.3,
-            "lowSharePct": 40.8,
-            "oneStarSharePct": 38.6
-          },
-          {
-            "month": "2026-03",
-            "count": 681,
-            "avgRating": 3.44,
-            "lowSharePct": 36.9,
-            "oneStarSharePct": 34.5
-          },
-          {
-            "month": "2026-04",
-            "count": 615,
-            "avgRating": 2.87,
-            "lowSharePct": 51.2,
-            "oneStarSharePct": 48.9
-          },
-          {
-            "month": "2026-05",
-            "count": 503,
-            "avgRating": 3.03,
-            "lowSharePct": 47.1,
-            "oneStarSharePct": 43.1
-          },
-          {
-            "month": "2026-06",
-            "count": 480,
-            "avgRating": 2.69,
-            "lowSharePct": 55.6,
-            "oneStarSharePct": 53.8
-          },
-          {
-            "month": "2026-07",
-            "count": 470,
-            "avgRating": 2.43,
-            "lowSharePct": 63.2,
-            "oneStarSharePct": 59.6
-          },
-          {
-            "month": "2026-08",
-            "count": 450,
-            "avgRating": 2.58,
-            "lowSharePct": 58.7,
-            "oneStarSharePct": 56.4
-          },
-          {
-            "month": "2026-09",
-            "count": 970,
-            "avgRating": 3.51,
-            "lowSharePct": 35.3,
-            "oneStarSharePct": 33.8
-          },
-          {
-            "month": "2026-10",
-            "count": 1265,
-            "avgRating": 4.02,
-            "lowSharePct": 22.5,
-            "oneStarSharePct": 21.5
-          },
-          {
-            "month": "2026-11",
-            "count": 1253,
-            "avgRating": 4.15,
-            "lowSharePct": 19.3,
-            "oneStarSharePct": 18.6
-          },
-          {
-            "month": "2026-12",
-            "count": 284,
-            "avgRating": 4.17,
-            "lowSharePct": 18.7,
-            "oneStarSharePct": 18.3
-          }
-        ]
-      },
-      "phonepe": {
-        "totalIn12m": 3868,
-        "points": [
-          {
-            "month": "2026-01",
-            "count": 374,
-            "avgRating": 3.16,
-            "lowSharePct": 43.9,
-            "oneStarSharePct": 40.6
-          },
-          {
-            "month": "2026-02",
-            "count": 423,
-            "avgRating": 3.0,
-            "lowSharePct": 48.5,
-            "oneStarSharePct": 43.7
-          },
-          {
-            "month": "2026-03",
-            "count": 315,
-            "avgRating": 3.05,
-            "lowSharePct": 45.7,
-            "oneStarSharePct": 43.2
-          },
-          {
-            "month": "2026-04",
-            "count": 363,
-            "avgRating": 2.97,
-            "lowSharePct": 48.5,
-            "oneStarSharePct": 45.2
-          },
-          {
-            "month": "2026-05",
-            "count": 411,
-            "avgRating": 2.82,
-            "lowSharePct": 52.1,
-            "oneStarSharePct": 46.0
-          },
-          {
-            "month": "2026-06",
-            "count": 378,
-            "avgRating": 2.43,
-            "lowSharePct": 61.9,
-            "oneStarSharePct": 58.7
-          },
-          {
-            "month": "2026-07",
-            "count": 333,
-            "avgRating": 2.42,
-            "lowSharePct": 62.8,
-            "oneStarSharePct": 59.8
-          },
-          {
-            "month": "2026-08",
-            "count": 326,
-            "avgRating": 2.47,
-            "lowSharePct": 61.3,
-            "oneStarSharePct": 57.7
-          },
-          {
-            "month": "2026-09",
-            "count": 338,
-            "avgRating": 2.38,
-            "lowSharePct": 64.8,
-            "oneStarSharePct": 60.9
-          },
-          {
-            "month": "2026-10",
-            "count": 273,
-            "avgRating": 2.52,
-            "lowSharePct": 61.5,
-            "oneStarSharePct": 57.5
-          },
-          {
-            "month": "2026-11",
-            "count": 268,
-            "avgRating": 2.53,
-            "lowSharePct": 59.7,
-            "oneStarSharePct": 56.0
-          },
-          {
-            "month": "2026-12",
-            "count": 66,
-            "avgRating": 2.42,
-            "lowSharePct": 62.1,
-            "oneStarSharePct": 59.1
-          }
-        ]
-      },
-      "bharatpe": {
-        "totalIn12m": 24708,
-        "points": [
-          {
-            "month": "2026-01",
-            "count": 621,
-            "avgRating": 3.67,
-            "lowSharePct": 30.6,
-            "oneStarSharePct": 29.1
-          },
-          {
-            "month": "2026-02",
-            "count": 553,
-            "avgRating": 3.81,
-            "lowSharePct": 26.9,
-            "oneStarSharePct": 25.0
-          },
-          {
-            "month": "2026-03",
-            "count": 550,
-            "avgRating": 3.69,
-            "lowSharePct": 30.5,
-            "oneStarSharePct": 27.8
-          },
-          {
-            "month": "2026-04",
-            "count": 3019,
-            "avgRating": 4.63,
-            "lowSharePct": 6.5,
-            "oneStarSharePct": 5.9
-          },
-          {
-            "month": "2026-05",
-            "count": 3933,
-            "avgRating": 4.71,
-            "lowSharePct": 5.2,
-            "oneStarSharePct": 4.6
-          },
-          {
-            "month": "2026-06",
-            "count": 3312,
-            "avgRating": 4.69,
-            "lowSharePct": 5.7,
-            "oneStarSharePct": 5.2
-          },
-          {
-            "month": "2026-07",
-            "count": 3089,
-            "avgRating": 4.65,
-            "lowSharePct": 6.6,
-            "oneStarSharePct": 5.9
-          },
-          {
-            "month": "2026-08",
-            "count": 2706,
-            "avgRating": 4.64,
-            "lowSharePct": 6.8,
-            "oneStarSharePct": 6.1
-          },
-          {
-            "month": "2026-09",
-            "count": 3028,
-            "avgRating": 4.64,
-            "lowSharePct": 6.7,
-            "oneStarSharePct": 6.2
-          },
-          {
-            "month": "2026-10",
-            "count": 1744,
-            "avgRating": 4.42,
-            "lowSharePct": 12.1,
-            "oneStarSharePct": 10.9
-          },
-          {
-            "month": "2026-11",
-            "count": 1659,
-            "avgRating": 4.39,
-            "lowSharePct": 12.6,
-            "oneStarSharePct": 11.3
-          },
-          {
-            "month": "2026-12",
-            "count": 494,
-            "avgRating": 4.45,
-            "lowSharePct": 11.1,
-            "oneStarSharePct": 10.3
-          }
-        ]
-      }
-    }
   },
   "reviews": [
     {
@@ -11940,7 +11794,13 @@
       "user": "Mr Suresh Kumar",
       "content": "Chor Deducting 250 per month without telling me also not even providing SMS alerts",
       "theme": "pricing",
-      "amounts": [],
+      "amounts": [
+        {
+          "amount": 250,
+          "literal": "Deducting 250 per month",
+          "kind": "debited"
+        }
+      ],
       "switchTargets": [],
       "hasReply": true
     },
@@ -12828,7 +12688,7 @@
         {
           "amount": 149,
           "literal": "₹149",
-          "kind": "disputed"
+          "kind": "debited"
         }
       ],
       "switchTargets": [],
@@ -15482,13 +15342,7 @@
       "user": "Sm Online Sarvice",
       "content": "No one will take card machines from Paytm. They can only deduct charges and cannot provide any other benefits. The application states that there is no charge for credit card payments up to 2000 taka, but below 2000 taka. I paid by credit card but they deducted 60 taka. And it mentions free up to 2000 taka and they have no support Please, please, no one should buy a card machine from them. No other company charges like this.",
       "theme": "soundbox",
-      "amounts": [
-        {
-          "amount": 60,
-          "literal": "deducted 60",
-          "kind": "debited"
-        }
-      ],
+      "amounts": [],
       "switchTargets": [],
       "hasReply": true
     },
@@ -17842,7 +17696,13 @@
       "user": "ASHISH KU PRADHAN",
       "content": "froud company 1 to 2 months are soundbox charges 125 but show all time 1 rupees per month.",
       "theme": "soundbox",
-      "amounts": [],
+      "amounts": [
+        {
+          "amount": 125,
+          "literal": "charges 125",
+          "kind": "debited"
+        }
+      ],
       "switchTargets": [],
       "hasReply": true
     },
@@ -18089,13 +17949,7 @@
       "user": "Anuj Kumar",
       "content": "yah ek scam h esme pahle 1rs monthly rent batakar account open karwa lete h fir baad me apne aap se 149rs per month soundbox ka katne lagte h",
       "theme": "soundbox",
-      "amounts": [
-        {
-          "amount": 149,
-          "literal": "149rs",
-          "kind": "debited"
-        }
-      ],
+      "amounts": [],
       "switchTargets": [],
       "hasReply": true
     },
@@ -18255,7 +18109,7 @@
         {
           "amount": 500,
           "literal": "₹500",
-          "kind": "disputed"
+          "kind": "debited"
         },
         {
           "amount": 135,
@@ -21613,7 +21467,13 @@
       "user": "reshma khan",
       "content": "chhor h sab phone pay par Paisa kamate h ham logo se 1500 lekr dakar gaye inke yaha se assistant support sab mile. rhte h skeam bole kr paise khate h jhote h sab in logo ke yaha koi bi phone pe use na kre",
       "theme": "general_unspecific",
-      "amounts": [],
+      "amounts": [
+        {
+          "amount": 1500,
+          "literal": "1500 lekr dakar",
+          "kind": "debited"
+        }
+      ],
       "switchTargets": [],
       "hasReply": false
     },
@@ -22908,7 +22768,13 @@
       "user": "Abdull Rahman",
       "content": "very bad .This is an application made to steal people's money.daily fund cutting and monthly charges displayed in application 49 but cutting money 125...",
       "theme": "pricing",
-      "amounts": [],
+      "amounts": [
+        {
+          "amount": 125,
+          "literal": "cutting money 125",
+          "kind": "debited"
+        }
+      ],
       "switchTargets": [],
       "hasReply": false
     },
@@ -36667,8 +36533,14 @@
       "score": 1,
       "user": "hemant saini",
       "content": "very bad customer support mera 12000 ka sattlment fs gya h mujhe ek ticket issue hua h usme mujhko contact support ke liye ek no mila uspr call kr rhe h vo unavailable aa rha h chat ppr bat kre to gol gol ghuma rhe h koi bhi response nhi aa rha hu. pls don't use this app jb tk koi problem na ho tb tk to theek h but agr koi payment fs jaye to koi customer support nhi h very bad experience",
-      "theme": "support",
-      "amounts": [],
+      "theme": "settlement",
+      "amounts": [
+        {
+          "amount": 12000,
+          "literal": "mera 12000 ka sattlment",
+          "kind": "held"
+        }
+      ],
       "switchTargets": [],
       "hasReply": true
     },
@@ -38376,8 +38248,14 @@
       "score": 1,
       "user": "Sayyed Saddam",
       "content": "bharat marchant account bohot hi bekar ye log kehte instant money account me ajayega but aap jab instant transfer Karo to ye log paise to kat te hi hai but paise bhi ruka lete h meri 1740 ki payment ruka ke rakhi h or abhi tak mere account me nahi ayi h costumer care pe call Karo to wo call bhi recieve nahi kar rahe h ap sabhi request koi bhi inka bharat marchant account na banaye warna apke paise wapas nahi ayege",
-      "theme": "pricing",
-      "amounts": [],
+      "theme": "settlement",
+      "amounts": [
+        {
+          "amount": 1740,
+          "literal": "meri 1740 ki payment",
+          "kind": "held"
+        }
+      ],
       "switchTargets": [],
       "hasReply": true
     },
@@ -48285,7 +48163,13 @@
       "user": "Sirisha",
       "content": "worst experience....I baught life time speaker with 699....within 5 days got repair in speaker and also charging issue...I called so many times to representative .....very poor customer service....better to go for Payton or other service....",
       "theme": "soundbox",
-      "amounts": [],
+      "amounts": [
+        {
+          "amount": 699,
+          "literal": "speaker with 699",
+          "kind": "debited"
+        }
+      ],
       "switchTargets": [],
       "hasReply": true
     },
@@ -50949,7 +50833,13 @@
       "user": "Hayanthika Hayanthika",
       "content": "very very worst customer service waste of this app my amount is hold on 5 days but not ans the customer service 47000 amount on holding",
       "theme": "settlement",
-      "amounts": [],
+      "amounts": [
+        {
+          "amount": 47000,
+          "literal": "47000 amount on holding",
+          "kind": "held"
+        }
+      ],
       "switchTargets": [],
       "hasReply": true
     }
