@@ -221,7 +221,7 @@
     },
     {
       "id": "switching",
-      "label": "Switching intent",
+      "label": "Named competitor & exit mentions",
       "totalCount": 16,
       "meetsFloor": true,
       "byApp": {
@@ -282,19 +282,19 @@
   ],
   "suppressedThemes": [],
   "money": {
-    "totalMerchants": 45,
+    "totalMerchants": 46,
     "merchantSharePct": 1.2,
-    "totalAmounts": 49,
+    "totalAmounts": 50,
     "minAmount": 3,
-    "medianAmount": 350,
+    "medianAmount": 310.5,
     "maxAmount": 60000,
     "maxAmountCount": 1,
     "byApp": {
       "paytm": {
-        "merchantCount": 20,
-        "mentionCount": 22,
+        "merchantCount": 21,
+        "mentionCount": 23,
         "minAmount": 38,
-        "medianAmount": 137.0,
+        "medianAmount": 139,
         "maxAmount": 60000,
         "amounts": [
           38,
@@ -309,6 +309,7 @@
           135,
           135,
           139,
+          149,
           149,
           150,
           250,
@@ -377,8 +378,8 @@
       },
       {
         "label": "₹100 – ₹499",
-        "total": 21,
-        "paytm": 13,
+        "total": 22,
+        "paytm": 14,
         "phonepe": 4,
         "bharatpe": 4
       },
@@ -726,6 +727,25 @@
           {
             "amount": 125,
             "literal": "charges 125",
+            "kind": "debited"
+          }
+        ],
+        "switchTargets": [],
+        "hasReply": true
+      },
+      {
+        "id": "830bb928-082a-4e63-b715-29b7e101b0fd",
+        "app": "paytm",
+        "appName": "Paytm for Business",
+        "date": "2026-11-06",
+        "score": 1,
+        "user": "Anuj Kumar",
+        "content": "yah ek scam h esme pahle 1rs monthly rent batakar account open karwa lete h fir baad me apne aap se 149rs per month soundbox ka katne lagte h",
+        "theme": "soundbox",
+        "amounts": [
+          {
+            "amount": 149,
+            "literal": "149rs",
             "kind": "debited"
           }
         ],
@@ -1290,6 +1310,7 @@
   },
   "switching": {
     "totalReviews": 13,
+    "totalMentions": 18,
     "table": [
       {
         "fromApp": "PhonePe",
@@ -17949,7 +17970,13 @@
       "user": "Anuj Kumar",
       "content": "yah ek scam h esme pahle 1rs monthly rent batakar account open karwa lete h fir baad me apne aap se 149rs per month soundbox ka katne lagte h",
       "theme": "soundbox",
-      "amounts": [],
+      "amounts": [
+        {
+          "amount": 149,
+          "literal": "149rs",
+          "kind": "debited"
+        }
+      ],
       "switchTargets": [],
       "hasReply": true
     },

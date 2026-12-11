@@ -138,7 +138,7 @@ function renderThemes(data) {
 
   const footnote = document.getElementById("themes-footnote");
   footnote.textContent =
-    `The ≥${data.minThemeFloor}-review floor is applied to combined theme totals across the 3,765-review window; individual per-app cells can be below ${data.minThemeFloor} (e.g., BharatPe Switching intent = 3). Single-label primary theme per review; percentages use each app's full common-window sample as denominator.`;
+    `The ≥${data.minThemeFloor}-review floor is applied to combined theme totals across the 3,765-review window; individual per-app cells can be below ${data.minThemeFloor} (e.g., BharatPe Named competitor & exit mentions = 3). Single-label primary theme per review; displayed 1-decimal percentages may sum to 99.9% or 100.1% due to rounding.`;
 
   const opThemes = data.themes.filter((t) => t.id !== "positive" && t.id !== "general_unspecific");
   const ctx = document.getElementById("chart-themes");
@@ -191,7 +191,9 @@ function renderThemes(data) {
 function renderMoney(data) {
   const m = data.money;
   const totalWin = data.commonWindow.totalReviews;
-  // Lead with the Median, include denominator on Merchants Naming ₹, and label Max with n=1
+  const floorInline = document.getElementById("money-floor-inline");
+  if (floorInline) floorInline.textContent = fmtNum(m.totalMerchants);
+  // Lead with the Median, include denominator + floor wording on Merchants Naming ₹, and label Max with n=1
   document.getElementById("money-kpis").innerHTML = `
     <div class="kpi-card">
       <div class="kpi-label">Observed Median (INR)</div>
@@ -199,13 +201,13 @@ function renderMoney(data) {
       <div class="kpi-sub">Paytm median: ${fmtINR(m.byApp.paytm.medianAmount)} · PhonePe: ${fmtINR(m.byApp.phonepe.medianAmount)} · BharatPe: ${fmtINR(m.byApp.bharatpe.medianAmount)}</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">Merchants Naming ₹</div>
-      <div class="kpi-value">${fmtNum(m.totalMerchants)} of ${fmtNum(totalWin)}</div>
-      <div class="kpi-sub">${m.merchantSharePct.toFixed(1)}% of common-window reviews</div>
+      <div class="kpi-label">Merchants Naming ₹ (Floor)</div>
+      <div class="kpi-value">At least ${fmtNum(m.totalMerchants)} of ${fmtNum(totalWin)}</div>
+      <div class="kpi-sub">${m.merchantSharePct.toFixed(1)}% of common-window reviews (lower bound)</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">Verbatim ₹ Mentions</div>
-      <div class="kpi-value">${fmtNum(m.totalAmounts)}</div>
+      <div class="kpi-label">Verbatim ₹ Mentions (Floor)</div>
+      <div class="kpi-value">At least ${fmtNum(m.totalAmounts)}</div>
       <div class="kpi-sub">Held, debited, or disputed · INR only</div>
     </div>
     <div class="kpi-card">

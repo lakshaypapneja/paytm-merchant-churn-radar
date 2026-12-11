@@ -34,7 +34,7 @@ THEME_DEFS = [
     ("app_qr", "App & QR failures"),
     ("loan", "Loan & repayment"),
     ("pricing", "Pricing & charges"),
-    ("switching", "Switching intent"),
+    ("switching", "Named competitor & exit mentions"),
     ("positive", "Positive"),
     ("general_unspecific", "General / unspecific complaint or neutral"),
 ]
@@ -194,7 +194,7 @@ def extract_disputed_amounts(r: dict) -> list[dict]:
     low = txt.lower()
 
     # Exclude non-INR currency reviews (e.g. Bangladeshi taka) and feature requests
-    if "taka" in low or "ex. rs200" in low or "please update to speaker box" in low:
+    if re.search(r"\btaka\b", low) or "ex. rs200" in low or "please update to speaker box" in low:
         return []
 
     if re.search(r"\b(fasa|fansa|fs\s+gya|ruka\s+ke|stuck|struck|hold|held|holding|pending|not\s+credited|not\s+received|aya\s+hi\s+nahi|settle\s+nahin|balance)\b", low):
@@ -516,6 +516,7 @@ def main():
         },
         "switching": {
             "totalReviews": len(switching_records),
+            "totalMentions": sum(row["count"] for row in switching_table),
             "table": switching_table,
             "records": switching_records,
         },

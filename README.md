@@ -29,4 +29,4 @@ python3 -m http.server 8770
 ```
 
 ---
-Built independently by Lakshay Papneja (`thefinancialnerds@gmail.com` · `lakshaypapneja.me`) from public Google Play reviews.
+Built independently by Lakshay Papneja (`lakshaypapneja6@gmail.com` · `lakshaypapneja.me`) from public Google Play reviews.
